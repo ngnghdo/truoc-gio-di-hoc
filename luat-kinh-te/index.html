@@ -5,18 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn thi Luật Kinh tế HVNH</title>
 <meta name="description" content="Phòng học Luật Kinh tế cho sinh viên Học viện Ngân hàng: bài giảng 4 chương, đề thật có lời giải, tình huống, quiz, flashcard.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --n1:#13233f; --n2:#3d5a8c; --n3:#e9eef6;
-  --a1:#8a5200; --a2:#e0a02a; --a3:#fcf3e2;
-  --f1:12px; --f2:15px; --f3:19px; --f4:26px;
+  --n1:#22268a; --n2:#3d45b5; --n3:#e9eaf8;
+  --a1:#8a6100; --a2:#f2b51c; --a3:#fdf5dc;
+  --f1:13px; --f2:17px; --f3:21px; --f4:29px;
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:150px}
-body{margin:0;font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;font-weight:400;font-size:var(--f2);line-height:1.6;color:var(--n1);background:#fff}
+body{margin:0;font-family:"Times New Roman",Times,serif;font-weight:400;font-size:var(--f2);line-height:1.6;color:var(--n1);background:#fff}
 b,strong,h1,h2,h3,th{font-weight:700}
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left}
@@ -25,7 +22,8 @@ input,select{font:inherit;color:var(--n1)}
 .on-dark .micro,.top .micro{color:var(--n3)}
 
 /* Header */
-.top{background:var(--n1);color:#fff;position:sticky;top:0;z-index:20}
+.top{background:radial-gradient(ellipse 70% 140% at 50% 0%,var(--n2) 0%,var(--n1) 60%);color:#fff;position:sticky;top:0;z-index:20}
+.brand .micro{color:var(--a2);font-weight:700;letter-spacing:.3px}
 .top-in{max-width:1180px;margin:0 auto;padding:14px 18px 0}
 .row1{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
 .brand{flex:1 1 280px}
@@ -42,7 +40,7 @@ input,select{font:inherit;color:var(--n1)}
 .tab.on .micro{color:var(--n2)}
 
 /* Search results */
-.results{position:absolute;left:0;right:0;top:44px;background:#fff;color:var(--n1);border-radius:6px;box-shadow:0 8px 24px rgba(19,35,63,.25);max-height:65vh;overflow:auto;z-index:30;padding:6px}
+.results{position:absolute;left:0;right:0;top:44px;background:#fff;color:var(--n1);border-radius:6px;box-shadow:0 8px 24px rgba(34,38,138,.25);max-height:65vh;overflow:auto;z-index:30;padding:6px}
 .res{display:block;width:100%;padding:8px 10px;border-radius:6px}
 .res:hover,.res:focus{background:var(--n3)}
 .res .micro{color:var(--n2)}

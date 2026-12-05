@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn thi Luật Kinh tế HVNH</title>
+<meta name="description" content="Phòng học Luật Kinh tế cho sinh viên Học viện Ngân hàng: bài giảng 4 chương, đề thật có lời giải, tình huống, quiz, flashcard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --n1:#13233f; --n2:#3d5a8c; --n3:#e9eef6;
+  --a1:#8a5200; --a2:#e0a02a; --a3:#fcf3e2;
+  --f1:12px; --f2:15px; --f3:19px; --f4:26px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:150px}
+body{margin:0;font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;font-weight:400;font-size:var(--f2);line-height:1.6;color:var(--n1);background:#fff}
+b,strong,h1,h2,h3,th{font-weight:700}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+input,select{font:inherit;color:var(--n1)}
+.micro{font-size:var(--f1);color:var(--n2);line-height:1.45;display:block}
+.on-dark .micro,.top .micro{color:var(--n3)}
+
+/* Header */
+.top{background:var(--n1);color:#fff;position:sticky;top:0;z-index:20}
+.top-in{max-width:1180px;margin:0 auto;padding:14px 18px 0}
+.row1{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.brand{flex:1 1 280px}
+.brand h1{font-size:var(--f4);line-height:1.25}
+.search{flex:1 1 300px;position:relative}
+.search input{width:100%;padding:9px 12px;border:0;border-radius:6px;background:#fff;outline:none}
+.prog{flex:0 1 200px;min-width:170px}
+.bar{height:8px;background:var(--n2);border-radius:4px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;background:var(--a2)}
+.tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto;padding-bottom:0}
+.tab{padding:9px 14px 8px;border-radius:6px 6px 0 0;color:#fff;min-width:150px}
+.tab b{display:block}
+.tab.on{background:#fff;color:var(--n1)}
+.tab.on .micro{color:var(--n2)}
+
+/* Search results */
+.results{position:absolute;left:0;right:0;top:44px;background:#fff;color:var(--n1);border-radius:6px;box-shadow:0 8px 24px rgba(19,35,63,.25);max-height:65vh;overflow:auto;z-index:30;padding:6px}
+.res{display:block;width:100%;padding:8px 10px;border-radius:6px}
+.res:hover,.res:focus{background:var(--n3)}
+.res .micro{color:var(--n2)}
+.hit,.card.hit,.q.hit{background:var(--a3)}
+
+/* Layout */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+.grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;align-items:start}
+.grid>section{min-width:0}
+.side{position:sticky;top:170px;max-height:calc(100vh - 190px);overflow:auto;padding-right:4px}
+.chap{margin-bottom:16px}
+.chap>b{display:block}
+.les{display:block;width:100%;padding:7px 10px;border-radius:6px;margin-top:3px}
+.les:hover{background:var(--n3)}
+.les.on{background:var(--n1);color:#fff}
+.les.on .micro{color:var(--n3)}
+.les .ok{color:var(--a1);font-weight:700}
+.les.on .ok{color:var(--a2)}
+.msel{display:none;width:100%;padding:9px;border-radius:6px;border:0;background:var(--n3);margin-bottom:16px}
+
+h2{font-size:var(--f3);line-height:1.35}
+.sec{margin-top:30px}
+.sec:first-child{margin-top:0}
+.lawline{background:var(--n3);border-radius:6px;padding:8px 12px;margin-top:12px}
+.card{background:var(--n3);border-radius:8px;padding:16px 18px;margin-top:16px}
+.card h3{font-size:var(--f3);line-height:1.35}
+.step{margin-top:10px}
+.step>b{display:block;font-size:var(--f1);color:var(--n2)}
+.step.trap{background:var(--a3);border-radius:6px;padding:8px 12px;margin-top:12px}
+.step.trap>b{color:var(--a1)}
+.note{background:var(--a3);border-radius:8px;padding:14px 18px;margin-top:18px}
+.note>b{color:var(--a1);display:block}
+.tbl{overflow-x:auto;margin-top:16px}
+.tbl table{border-collapse:collapse;width:100%;min-width:560px}
+.tbl th{background:var(--n1);color:#fff;text-align:left;padding:8px 10px;vertical-align:top}
+.tbl td{padding:8px 10px;vertical-align:top}
+.tbl tr:nth-child(even) td{background:var(--n3)}
+.tbl td:first-child{font-weight:700}
+.cap{margin-bottom:6px}
+
+.btn{display:inline-block;padding:9px 16px;border-radius:6px;background:var(--n1);color:#fff;font-weight:700}
+.btn.soft{background:var(--n3);color:var(--n1)}
+.btn.amber{background:var(--a2);color:var(--n1)}
+.btn[disabled]{opacity:.45;cursor:default}
+.bgrp{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:flex-start}
+.bwrap{display:inline-flex;flex-direction:column;gap:3px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:6px;background:var(--n3)}
+.chip.on{background:var(--n1);color:#fff}
+
+/* Đề, lời giải */
+.q{background:var(--n3);border-radius:8px;padding:16px 18px;margin-top:14px}
+.q .tag{display:inline-block;font-size:var(--f1);font-weight:700;color:var(--a1);background:var(--a3);border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.sol{background:#fff;border-radius:6px;padding:12px 14px;margin-top:12px}
+.q .btn.soft,.card .btn.soft{background:#fff}
+.sol .step:first-child{margin-top:0}
+.kl{font-weight:700}
+.sub{margin-top:14px}
+
+/* Quiz */
+.opt{display:block;width:100%;background:#fff;border-radius:6px;padding:10px 12px;margin-top:8px}
+.opt:hover{background:var(--n3)}
+.opt.right{background:var(--n1);color:#fff}
+.opt.wrong{background:var(--a3);color:var(--a1);font-weight:700}
+.opt[disabled]{cursor:default}
+.fc{background:var(--n1);color:#fff;border-radius:10px;padding:28px 24px;min-height:190px;margin-top:16px}
+.fc.back{background:var(--a3);color:var(--n1)}
+.fc .micro{color:var(--n3)}
+.fc.back .micro{color:var(--a1)}
+.big{font-size:var(--f3);line-height:1.45;font-weight:700;margin-top:6px}
+.stat{display:grid;grid-template-columns:1fr 120px 80px;gap:8px;align-items:center;padding:8px 0}
+.mbar{height:8px;background:var(--n3);border-radius:4px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--n2)}
+.mbar.low i{background:var(--a2)}
+.card .mbar,.card .chip{background:#fff}
+.card .chip.on{background:var(--n1)}
+
+footer{max-width:1180px;margin:0 auto;padding:0 18px 40px}
+
+@media (max-width:860px){
+  html{scroll-padding-top:12px}
+  .top{position:static}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;overflow:visible}
+  .tab{min-width:0;border-radius:6px}
+  .row1{gap:10px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .top-in{padding-bottom:12px}
+  .side{display:none}
+  .msel{display:block}
+  .prog{flex:1 1 100%}
+  .card,.q{padding:14px}
+}
+@media print{.top,.side,.bgrp,.msel{display:none}.grid{display:block}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="row1">
+      <div class="brand">
+        <h1>Luật Kinh tế HVNH</h1>
+        <span class="micro">Phòng học ôn thi cuối kỳ. Luật cập nhật đến 12/2026.</span>
+      </div>
+      <div class="search">
+        <input id="q" type="search" placeholder="Tìm điều luật, khái niệm, con số..." autocomplete="off" aria-label="Tìm kiếm">
+        <span class="micro">Gõ không dấu cũng được, ví dụ: dieu 52, 8%, trong tai</span>
+        <div id="results" class="results" hidden></div>
+      </div>
+      <div class="prog">
+        <b id="progTxt">0/0 bài</b>
+        <div class="bar"><i id="progBar" style="width:0"></i></div>
+        <span class="micro">Tiến độ lưu trên trình duyệt này</span>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<footer>
+  <span class="micro">Nguồn: slide môn Luật Kinh tế HVNH (Chương II, IV, V), đề thi cuối kỳ gần nhất; LDN 2020 (sửa đổi 2025), BLDS 2015, LTM 2005, Luật TTTM 2010, BLTTDS 2015 (sửa đổi 2025), Luật Phục hồi, phá sản 2025. Tài liệu ôn tập, khi cần trích dẫn chính xác hãy đối chiếu văn bản gốc.</span>
+</footer>
+
+<script src="data-c2.js"></script>
+<script src="data-c3.js"></script>
+<script src="data-c4.js"></script>
+<script src="data-c5.js"></script>
+<script src="data-de.js"></script>
+<script src="data-luyen.js"></script>
+<script>
+(function(){
+"use strict";
+var D = window.LKT;
+var KEY = "lkt-hvnh-v1";
+var CHN = { c2: "Chương II", c3: "Chương III", c4: "Chương IV", c5: "Chương V" };
+
+/* ---------- Lưu trữ ---------- */
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+var S = load();
+S.done = S.done || {}; S.quiz = S.quiz || {}; S.known = S.known || {}; S.last = S.last || {};
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+/* ---------- Tiện ích ---------- */
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d"); }
+function $(id){ return document.getElementById(id); }
+var allLessons = [];
+D.chapters.forEach(function(c){ c.lessons.forEach(function(l){ l.ch = c.id; allLessons.push(l); }); });
+function lessonById(id){ for (var i=0;i<allLessons.length;i++) if (allLessons[i].id===id) return allLessons[i]; return allLessons[0]; }
+function chapById(id){ for (var i=0;i<D.chapters.length;i++) if (D.chapters[i].id===id) return D.chapters[i]; return null; }
+
+/* ---------- Trạng thái giao diện ---------- */
+var V = {
+  tab: S.last.tab || "hoc",
+  lesson: S.last.lesson || allLessons[0].id,
+  deFilter: "all", deCh: "all",
+  sub: "quiz", qCh: "all", quizRun: null,
+  fcCh: "all", fcIdx: 0, fcBack: false, fcOnlyNew: false
+};
+var TABS = [
+  ["hoc", "Phòng Học Gia Sư", "Bài giảng 4 chương, 4 bước mỗi khái niệm"],
+  ["tam", "Tủ Trọng Tâm Thi", "Cấu trúc đề HVNH, dạng bài, công thức 3 bước"],
+  ["de", "Kho Đề & Chữa Bài", "Đề thật, nhận định, tình huống có lời giải"],
+  ["luyen", "Luyện Tập", "Quiz chấm điểm, flashcard, điểm yếu"]
+];
+
+function renderTabs(){
+  $("tabs").innerHTML = TABS.map(function(t){
+    return '<button class="tab'+(V.tab===t[0]?' on':'')+'" data-act="tab" data-v="'+t[0]+'"><b>'+t[1]+'</b><span class="micro">'+t[2]+'</span></button>';
+  }).join("");
+}
+function renderProg(){
+  var n = allLessons.filter(function(l){ return S.done[l.id]; }).length;
+  $("progTxt").textContent = "Đã học " + n + "/" + allLessons.length + " bài";
+  $("progBar").style.width = Math.round(100*n/allLessons.length) + "%";
+}
+
+/* ---------- Khối lời giải theo mẫu ---------- */
+function solHTML(o){
+  var h = '<div class="sol">';
+  h += '<div class="step"><b>1. Kết luận</b><span class="kl">'+esc(o.kl)+'</span></div>';
+  if (o.pt) h += '<div class="step"><b>2. Phân tích</b>'+esc(o.pt)+'</div>';
+  if (o.cc) h += '<div class="step"><b>3. Căn cứ pháp lý</b>'+esc(o.cc)+'</div>';
+  if (o.bay) h += '<div class="step trap"><b>Bẫy thi</b>'+esc(o.bay)+'</div>';
+  return h + '</div>';
+}
+function tableHTML(t, id){
+  var h = '<div class="tbl" id="'+id+'">';
+  if (t.cap) h += '<b class="cap">'+esc(t.cap)+'</b>';
+  h += '<table><thead><tr>'+t.head.map(function(x){ return '<th>'+esc(x)+'</th>'; }).join("")+'</tr></thead><tbody>';
+  h += t.rows.map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join("")+'</tr>'; }).join("");
+  return h + '</tbody></table></div>';
+}
+var openSol = {};
+function toggleBtn(key){
+  var on = !!openSol[key];
+  return '<div class="bgrp"><span class="bwrap"><button class="btn'+(on?' soft':'')+'" data-act="sol" data-v="'+key+'">'+(on?'Ẩn lời giải':'Xem lời giải của Thầy')+'</button><span class="micro">Tự làm ra nháp trước rồi mới mở</span></span></div>';
+}
+
+/* ---------- Tab 1: Phòng học ---------- */
+function renderHoc(){
+  var L = lessonById(V.lesson), C = chapById(L.ch);
+  var side = D.chapters.map(function(c){
+    var done = c.lessons.filter(function(l){ return S.done[l.id]; }).length;
+    return '<div class="chap"><b>'+esc(c.t)+'</b><span class="micro">'+done+'/'+c.lessons.length+' bài đã học. '+esc(c.s)+'</span>'+
+      c.lessons.map(function(l){
+        return '<button class="les'+(l.id===V.lesson?' on':'')+'" data-act="les" data-v="'+l.id+'">'+(S.done[l.id]?'<span class="ok">✓ </span>':'')+esc(l.t)+'<span class="micro">'+esc(l.s)+'</span></button>';
+      }).join("")+'</div>';
+  }).join("");
+  var opts = allLessons.map(function(l){ return '<option value="'+l.id+'"'+(l.id===V.lesson?' selected':'')+'>'+(S.done[l.id]?'✓ ':'')+esc(CHN[l.ch]+'. '+l.t)+'</option>'; }).join("");
+
+  var h = '<select class="msel" data-act="lesSel" aria-label="Chọn bài">'+opts+'</select>';
+  h += '<span class="micro">'+esc(C.t)+'</span><h2>'+esc(L.t)+'</h2><span class="micro">'+esc(L.s)+'</span>';
+  h += '<div class="lawline"><span class="micro"><b>Văn bản áp dụng:</b> '+esc(C.law)+'</span></div>';
+  (L.tables||[]).forEach(function(t,i){ h += tableHTML(t, L.id+'-t'+i); });
+  (L.items||[]).forEach(function(it,i){
+    h += '<div class="card" id="'+L.id+'-i'+i+'"><h3>'+esc(it.t)+'</h3>'+
+      '<div class="step"><b>1. Hiểu đơn giản</b>'+esc(it.b)+'</div>'+
+      '<div class="step"><b>2. Ví dụ thực tế</b>'+esc(it.v)+'</div>'+
+      '<div class="step"><b>3. Căn cứ pháp lý</b>'+esc(it.c)+'</div>'+
+      '<div class="step trap"><b>4. Mẹo nhớ và bẫy thi</b>'+esc(it.m)+'</div></div>';
+  });
+  if (L.note) h += '<div class="note"><b>Thầy lưu ý</b>'+esc(L.note)+'</div>';
+  var idx = allLessons.indexOf(L), prev = allLessons[idx-1], next = allLessons[idx+1];
+  var done = !!S.done[L.id];
+  h += '<div class="bgrp">'+
+    '<span class="bwrap"><button class="btn'+(done?' soft':' amber')+'" data-act="done" data-v="'+L.id+'">'+(done?'✓ Đã học xong (bấm để bỏ)':'Đánh dấu đã học xong')+'</button><span class="micro">Cập nhật thanh tiến độ</span></span>'+
+    (prev?'<span class="bwrap"><button class="btn soft" data-act="les" data-v="'+prev.id+'">Bài trước</button><span class="micro">'+esc(prev.t.slice(0,32))+'</span></span>':'')+
+    (next?'<span class="bwrap"><button class="btn" data-act="les" data-v="'+next.id+'">Bài tiếp theo</button><span class="micro">'+esc(next.t.slice(0,32))+'</span></span>':'')+
+    '</div>';
+  return '<div class="grid"><aside class="side">'+side+'</aside><section>'+h+'</section></div>';
+}
+
+/* ---------- Tab 2: Trọng tâm ---------- */
+function renderTam(){
+  var T = D.trongTam;
+  var h = '<div class="sec"><h2>1. Cấu trúc đề thi cuối kỳ HVNH</h2><span class="micro">Rút ra từ đề thật gần nhất. Thời gian làm bài và số câu có thể thay đổi theo giảng viên.</span>';
+  h += tableHTML({ head:["Phần","Điểm","Nội dung"], rows:T.cauTruc }, "tam-ct") + '</div>';
+
+  var ex = D.deThat.parts[1].qs[1].sol;
+  h += '<div class="sec"><h2>2. Công thức 3 bước trình bày bài tập tình huống</h2><span class="micro">Áp dụng cho mọi ý của bài tập và cho câu nhận định Đúng/Sai.</span>';
+  h += '<div class="card"><div class="step"><b>Bước 1. Kết luận dứt khoát</b>Câu đầu tiên trả lời thẳng: Có/Không, Hợp pháp/Không hợp pháp, Đúng/Sai. Giám khảo đọc câu này trước để biết bạn hiểu đúng hướng.</div>'+
+    '<div class="step"><b>Bước 2. Phân tích dữ kiện đề bài</b>Xác định loại hình doanh nghiệp, luật áp dụng, rồi đưa con số và tình tiết của đề vào quy định. Có phép tính thì viết phép tính.</div>'+
+    '<div class="step"><b>Bước 3. Trích dẫn điều luật</b>Ghi đủ Khoản, Điều, tên văn bản. Đề cũ dùng luật đã hết hiệu lực thì ghi thêm 1 dòng quy định hiện hành.</div>'+
+    '<div class="step trap"><b>Thêm khi ôn: bẫy thi</b>Mỗi lời giải trong trang này có thêm mục bẫy để bạn biết chỗ người khác hay mất điểm. Khi đi thi không cần viết mục này.</div></div>';
+  h += '<span class="micro" style="margin-top:12px">Ví dụ mẫu, đề thật HVNH, ý chuyển nhượng vốn của ông A:</span>'+solHTML(ex).replace('class="sol"','class="sol" style="background:var(--n3)"')+'</div>';
+
+  h += '<div class="sec"><h2>3. Bản đồ dạng bài theo chương</h2><span class="micro">Mức độ dựa trên đề thật và trọng tâm slide. Bấm tên chương để mở bài giảng.</span>';
+  ["c2","c3","c4","c5"].forEach(function(c){
+    var C = chapById(c);
+    h += '<div class="card"><button data-act="gochap" data-v="'+c+'"><h3>'+esc(C.t)+'</h3></button><span class="micro">'+esc(C.s)+'</span>';
+    T.banDo.filter(function(b){ return b.ch===c; }).forEach(function(b){
+      h += '<div class="step'+(b.muc==="Rất hay ra"?' trap':'')+'"><b>'+esc(b.muc)+'</b>'+b.ds.map(function(x){ return '<div>• '+esc(x)+'</div>'; }).join("")+'</div>';
+    });
+    h += '</div>';
+  });
+  h += '</div>';
+
+  h += '<div class="sec"><h2>4. Bảng con số phải thuộc</h2><span class="micro">Trắc nghiệm HVNH hỏi con số rất nhiều. Che cột giữa và tự nhắc lại.</span>';
+  h += tableHTML({ head:["Con số","Dùng cho","Căn cứ"], rows:T.conSo }, "tam-so") + '</div>';
+
+  h += '<div class="sec"><h2>5. Luật cũ và luật mới</h2><span class="micro">Đề cũ chấm theo luật thời điểm ra đề. Đi thi hiện nay viết theo luật hiện hành, có thể ghi thêm luật cũ để so sánh.</span>';
+  h += tableHTML({ head:["Nội dung","Trước đây","Hiện hành"], rows:T.luatMoi }, "tam-moi") + '</div>';
+
+  h += '<div class="sec"><h2>6. Checklist đêm trước ngày thi</h2><div class="note"><b>Thầy lưu ý</b>'+
+    '<div>• Đọc lại bảng so sánh 5 loại hình và bảng tỷ lệ TNHH 2TV.</div>'+
+    '<div>• Thuộc 3 điều: Điều 301, 303, 307 LTM.</div>'+
+    '<div>• Thuộc 4 điều: Điều 6, 18, 56, 59 Luật TTTM.</div>'+
+    '<div>• Thuộc Điều 38 và Điều 46 Luật Phục hồi, phá sản 2025.</div>'+
+    '<div>• Làm lại đề thật trong Kho đề, che lời giải, chấm theo 3 bước.</div>'+
+    '<div>• Chạy 1 lượt quiz và xem mục Điểm yếu.</div></div></div>';
+  return h;
+}
+
+/* ---------- Tab 3: Kho đề ---------- */
+function chipRow(act, cur, items){
+  return '<div class="chips">'+items.map(function(x){ return '<button class="chip'+(cur===x[0]?' on':'')+'" data-act="'+act+'" data-v="'+x[0]+'">'+esc(x[1])+'</button>'; }).join("")+'</div>';
+}
+function renderDe(){
+  var h = '<h2>Kho đề và chữa bài chi tiết</h2><span class="micro">Mọi lời giải theo mẫu: Kết luận, Phân tích, Căn cứ pháp lý, Bẫy thi.</span>';
+  h += '<div class="bgrp"><span class="bwrap">'+chipRow("deF", V.deFilter, [["all","Tất cả"],["that","Đề thật HVNH"],["nd","Nhận định Đúng/Sai"],["th","Tình huống tham khảo"]])+'<span class="micro">Loại câu hỏi</span></span>';
+  h += '<span class="bwrap">'+chipRow("deC", V.deCh, [["all","Mọi chương"],["c2","II"],["c3","III"],["c4","IV"],["c5","V"]])+'<span class="micro">Lọc theo chương</span></span>';
+  h += '<span class="bwrap"><button class="btn soft" data-act="openAll">Mở / đóng tất cả lời giải</button><span class="micro">Dùng khi ôn lại lần 2</span></span></div>';
+  var chOK = function(c){ return V.deCh==="all" || V.deCh===c; };
+
+  if (V.deFilter==="all" || V.deFilter==="that"){
+    var DT = D.deThat, any = false, part = '';
+    DT.parts.forEach(function(p){
+      var qs = p.qs.filter(function(q){ return chOK(q.ch); });
+      if (!qs.length) return;
+      any = true;
+      part += '<div class="sec"><h3>'+esc(p.t)+'</h3>';
+      if (p.intro) part += '<div class="note"><b>Đề bài chung</b>'+esc(p.intro)+'</div>';
+      qs.forEach(function(q){
+        part += '<div class="q" id="'+q.id+'"><span class="tag">'+CHN[q.ch]+' · '+esc(q.diem)+'</span><div><b>'+esc(q.q)+'</b></div>'+toggleBtn(q.id)+(openSol[q.id]?solHTML(q.sol):'')+'</div>';
+      });
+      part += '</div>';
+    });
+    if (any) h += '<div class="sec"><h2>Đề thật gần nhất</h2><span class="micro">'+esc(DT.s)+'</span>'+part+'</div>';
+  }
+  if (V.deFilter==="all" || V.deFilter==="nd"){
+    var nd = D.nhanDinh.filter(function(q){ return chOK(q.ch); });
+    if (nd.length){
+      h += '<div class="sec"><h2>Nhận định Đúng hay Sai, giải thích</h2><span class="micro">'+nd.length+' câu. Dạng Câu 2 của đề thật (0,75 điểm mỗi câu).</span>';
+      nd.forEach(function(q,i){
+        h += '<div class="q" id="'+q.id+'"><span class="tag">'+CHN[q.ch]+'</span><div><b>'+(i+1)+'. '+esc(q.q)+'</b></div>'+toggleBtn(q.id)+(openSol[q.id]?solHTML(q):'')+'</div>';
+      });
+      h += '</div>';
+    }
+  }
+  if (V.deFilter==="all" || V.deFilter==="th"){
+    var th = D.tinhHuong.filter(function(q){ return chOK(q.ch); });
+    if (th.length){
+      h += '<div class="sec"><h2>Tình huống tham khảo sát đề thật</h2><span class="micro">'+th.length+' tình huống, mỗi chương 2 đến 4 bài. Mở từng ý sau khi tự làm.</span>';
+      th.forEach(function(t){
+        h += '<div class="q" id="'+t.id+'"><span class="tag">'+CHN[t.ch]+'</span><h3>'+esc(t.t)+'</h3><div class="step">'+esc(t.de)+'</div>';
+        t.hoi.forEach(function(x,j){
+          var k = t.id+'-'+j;
+          h += '<div class="sub"><b>Câu hỏi '+(j+1)+'. '+esc(x.q)+'</b>'+toggleBtn(k)+(openSol[k]?solHTML(x):'')+'</div>';
+        });
+        h += '</div>';
+      });
+      h += '</div>';
+    }
+  }
+  return h;
+}
+
+/* ---------- Tab 4: Luyện tập ---------- */
+function shuffle(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function renderLuyen(){
+  var h = '<h2>Luyện tập tương tác</h2><span class="micro">Kết quả quiz và thẻ đã thuộc được lưu để thống kê điểm yếu.</span>';
+  h += '<div class="bgrp"><span class="bwrap">'+chipRow("sub", V.sub, [["quiz","Quiz trắc nghiệm"],["fc","Flashcard"],["yeu","Điểm yếu"]])+'<span class="micro">Chọn chế độ</span></span></div>';
+  if (V.sub==="quiz") h += renderQuiz();
+  else if (V.sub==="fc") h += renderFC();
+  else h += renderYeu();
+  return h;
+}
+function renderQuiz(){
+  var R = V.quizRun, h = '';
+  if (!R){
+    h += '<div class="card"><h3>Bắt đầu bài quiz</h3><span class="micro">Câu hỏi được xáo trộn. Bấm đáp án để xem ngay đúng sai và giải thích.</span>';
+    h += '<div class="bgrp"><span class="bwrap">'+chipRow("qCh", V.qCh, [["all","Mọi chương ("+D.quiz.length+")"],["c2","II"],["c3","III"],["c4","IV"],["c5","V"]])+'<span class="micro">Phạm vi câu hỏi</span></span></div>';
+    h += '<div class="bgrp"><span class="bwrap"><button class="btn amber" data-act="qStart">Bắt đầu</button><span class="micro">Có thể dừng bất cứ lúc nào</span></span></div></div>';
+    return h;
+  }
+  if (R.i >= R.list.length){
+    var by = {};
+    R.list.forEach(function(q,i){ by[q.ch] = by[q.ch] || {r:0,t:0}; by[q.ch].t++; if (R.ans[i]===q.a) by[q.ch].r++; });
+    var right = R.ans.filter(function(a,i){ return a===R.list[i].a; }).length;
+    h += '<div class="card"><h3>Kết quả: '+right+'/'+R.list.length+' câu đúng ('+Math.round(100*right/R.list.length)+'%)</h3><span class="micro">Đã cộng vào thống kê điểm yếu.</span>';
+    Object.keys(by).sort().forEach(function(c){
+      var p = Math.round(100*by[c].r/by[c].t);
+      h += '<div class="stat"><span>'+CHN[c]+'</span><div class="mbar'+(p<70?' low':'')+'"><i style="width:'+p+'%"></i></div><span>'+by[c].r+'/'+by[c].t+'</span></div>';
+    });
+    h += '<div class="bgrp"><span class="bwrap"><button class="btn" data-act="qReset">Làm lượt mới</button><span class="micro">Xáo lại câu hỏi</span></span>'+
+      '<span class="bwrap"><button class="btn soft" data-act="sub" data-v="yeu">Xem điểm yếu</button><span class="micro">Gợi ý bài cần học lại</span></span></div></div>';
+    return h;
+  }
+  var q = R.list[R.i], a = R.ans[R.i], answered = a !== undefined;
+  h += '<div class="card"><span class="micro">Câu '+(R.i+1)+'/'+R.list.length+' · '+CHN[q.ch]+' · Đúng '+R.ans.filter(function(x,i){ return x===R.list[i].a; }).length+' câu</span>';
+  h += '<div class="big">'+esc(q.q)+'</div>';
+  q.o.forEach(function(o,i){
+    var cls = '';
+    if (answered){ if (i===q.a) cls=' right'; else if (i===a) cls=' wrong'; }
+    h += '<button class="opt'+cls+'" data-act="qAns" data-v="'+i+'"'+(answered?' disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(o)+(answered&&i===q.a?'  (Đúng)':'')+(answered&&i===a&&i!==q.a?'  (Bạn chọn, Sai)':'')+'</button>';
+  });
+  if (answered){
+    h += '<div class="'+(a===q.a?'sol':'note')+'" style="margin-top:14px"><b>'+(a===q.a?'Chính xác. ':'Chưa đúng. ')+'</b>'+esc(q.g)+'</div>';
+    h += '<div class="bgrp"><span class="bwrap"><button class="btn" data-act="qNext">'+(R.i+1<R.list.length?'Câu tiếp theo':'Xem kết quả')+'</button><span class="micro">Phím tắt: Enter</span></span></div>';
+  } else {
+    h += '<span class="micro" style="margin-top:10px">Bấm vào một đáp án. Phím tắt: A, B, C, D.</span>';
+  }
+  h += '<div class="bgrp"><span class="bwrap"><button class="btn soft" data-act="qReset">Dừng và quay lại</button><span class="micro">Kết quả câu đã làm vẫn được lưu</span></span></div></div>';
+  return h;
+}
+function fcList(){
+  return D.flash.map(function(f,i){ return {f:f,i:i}; }).filter(function(x){ return (V.fcCh==="all"||x.f.ch===V.fcCh) && (!V.fcOnlyNew || !S.known[x.i]); });
+}
+function renderFC(){
+  var list = fcList(), h = '';
+  h += '<div class="bgrp"><span class="bwrap">'+chipRow("fcCh", V.fcCh, [["all","Mọi chương"],["c2","II"],["c3","III"],["c4","IV"],["c5","V"]])+'<span class="micro">Phạm vi thẻ</span></span>';
+  h += '<span class="bwrap"><button class="chip'+(V.fcOnlyNew?' on':'')+'" data-act="fcNew">Chỉ thẻ chưa thuộc</button><span class="micro">Ẩn thẻ đã đánh dấu thuộc</span></span></div>';
+  var known = D.flash.filter(function(f,i){ return S.known[i] && (V.fcCh==="all"||f.ch===V.fcCh); }).length;
+  var total = D.flash.filter(function(f){ return V.fcCh==="all"||f.ch===V.fcCh; }).length;
+  if (!list.length) return h + '<div class="card"><h3>Không còn thẻ nào</h3><span class="micro">Bạn đã thuộc hết thẻ trong phạm vi này ('+known+'/'+total+'). Tắt bộ lọc để ôn lại.</span></div>';
+  if (V.fcIdx >= list.length) V.fcIdx = 0;
+  var x = list[V.fcIdx];
+  h += '<div class="fc'+(V.fcBack?' back':'')+'"><span class="micro">Thẻ '+(V.fcIdx+1)+'/'+list.length+' · '+CHN[x.f.ch]+' · Đã thuộc '+known+'/'+total+(S.known[x.i]?' · Thẻ này đã thuộc':'')+'</span><div class="big">'+esc(V.fcBack?x.f.b:x.f.f)+'</div></div>';
+  h += '<div class="bgrp">'+
+    '<span class="bwrap"><button class="btn" data-act="fcFlip">'+(V.fcBack?'Xem mặt trước':'Lật thẻ')+'</button><span class="micro">Phím tắt: Space</span></span>'+
+    '<span class="bwrap"><button class="btn amber" data-act="fcKnow" data-v="1">Đã thuộc</button><span class="micro">Sang thẻ tiếp</span></span>'+
+    '<span class="bwrap"><button class="btn soft" data-act="fcKnow" data-v="0">Chưa thuộc</button><span class="micro">Giữ lại để ôn</span></span>'+
+    '<span class="bwrap"><button class="btn soft" data-act="fcShuffle">Xáo thẻ</button><span class="micro">Đổi thứ tự</span></span></div>';
+  return h;
+}
+function renderYeu(){
+  var h = '<div class="card"><h3>Thống kê theo chương</h3><span class="micro">Tỷ lệ đúng cộng dồn mọi lượt quiz, và số thẻ flashcard đã thuộc.</span>';
+  var rows = ["c2","c3","c4","c5"].map(function(c){
+    var q = S.quiz[c] || {r:0,t:0};
+    var fc = D.flash.filter(function(f){ return f.ch===c; }).length;
+    var fk = D.flash.filter(function(f,i){ return f.ch===c && S.known[i]; }).length;
+    return { c:c, p: q.t ? Math.round(100*q.r/q.t) : null, q:q, fc:fc, fk:fk };
+  });
+  rows.forEach(function(r){
+    h += '<div class="stat"><span><b>'+CHN[r.c]+'</b><span class="micro">Flashcard thuộc '+r.fk+'/'+r.fc+'</span></span><div class="mbar'+(r.p!==null&&r.p<70?' low':'')+'"><i style="width:'+(r.p||0)+'%"></i></div><span>'+(r.p===null?'Chưa làm':r.q.r+'/'+r.q.t)+'</span></div>';
+  });
+  h += '</div>';
+  var tested = rows.filter(function(r){ return r.p!==null; }).sort(function(a,b){ return a.p-b.p; });
+  if (!tested.length){
+    h += '<div class="note"><b>Thầy lưu ý</b>Bạn chưa làm quiz nào. Làm 1 lượt \"Mọi chương\" để hệ thống tìm ra phần yếu.</div>';
+  } else {
+    var w = tested[0], C = chapById(w.c);
+    h += '<div class="note"><b>Phần cần ôn lại nhất: '+esc(C.t)+' ('+w.p+'% đúng)</b>';
+    h += C.lessons.map(function(l){ return '<div><button data-act="goles" data-v="'+l.id+'">• '+esc(l.t)+(S.done[l.id]?' (đã học, nên đọc lại phần bẫy thi)':'')+'</button></div>'; }).join("");
+    h += '</div>';
+  }
+  h += '<div class="bgrp"><span class="bwrap"><button class="btn soft" data-act="resetStats">Xóa thống kê</button><span class="micro">Không xóa tiến độ bài đã học</span></span></div>';
+  return h;
+}
+
+/* ---------- Tìm kiếm ---------- */
+var IDX = [];
+function addIdx(type, title, text, go){ IDX.push({ type:type, title:title, text:text, n:norm(title+' '+text), go:go }); }
+(function build(){
+  allLessons.forEach(function(l){
+    (l.items||[]).forEach(function(it,i){ addIdx("Bài giảng · "+CHN[l.ch], it.t, [it.b,it.v,it.c,it.m].join(" "), {tab:"hoc", lesson:l.id, el:l.id+'-i'+i}); });
+    (l.tables||[]).forEach(function(t,i){ addIdx("Bảng · "+CHN[l.ch], t.cap||l.t, t.rows.map(function(r){ return r.join(" "); }).join(" "), {tab:"hoc", lesson:l.id, el:l.id+'-t'+i}); });
+  });
+  D.deThat.parts.forEach(function(p){ p.qs.forEach(function(q){ addIdx("Đề thật · "+CHN[q.ch], q.q, [q.sol.kl,q.sol.pt,q.sol.cc].join(" "), {tab:"de", el:q.id, filt:"that"}); }); });
+  D.nhanDinh.forEach(function(q){ addIdx("Nhận định · "+CHN[q.ch], q.q, [q.kl,q.pt,q.cc].join(" "), {tab:"de", el:q.id, filt:"nd"}); });
+  D.tinhHuong.forEach(function(t){ addIdx("Tình huống · "+CHN[t.ch], t.t, t.de+" "+t.hoi.map(function(x){ return x.q+" "+x.pt+" "+x.cc; }).join(" "), {tab:"de", el:t.id, filt:"th"}); });
+  D.trongTam.conSo.forEach(function(r){ addIdx("Con số phải thuộc", r[0]+": "+r[1], r[2], {tab:"tam", el:"tam-so"}); });
+  D.flash.forEach(function(f,i){ addIdx("Flashcard · "+CHN[f.ch], f.f, f.b, {tab:"luyen", fc:i}); });
+})();
+function snippet(text, terms){
+  var n = norm(text), pos = -1;
+  for (var i=0;i<terms.length && pos<0;i++) pos = n.indexOf(terms[i]);
+  var s = Math.max(0, pos-50);
+  return (s>0?"...":"") + text.slice(s, s+150) + (text.length>s+150?"...":"");
+}
+function doSearch(){
+  var v = $("q").value.trim(), box = $("results");
+  if (v.length < 2){ box.hidden = true; box.innerHTML = ""; return; }
+  var terms = norm(v).split(/\s+/).filter(Boolean);
+  var hits = IDX.map(function(x,i){
+    var sc = 0;
+    for (var k=0;k<terms.length;k++){ if (x.n.indexOf(terms[k])<0) return null; if (norm(x.title).indexOf(terms[k])>=0) sc += 2; else sc += 1; }
+    return {x:x, i:i, sc:sc};
+  }).filter(Boolean).sort(function(a,b){ return b.sc-a.sc; }).slice(0,30);
+  box.hidden = false;
+  box.innerHTML = hits.length ? hits.map(function(h){
+    return '<button class="res" data-act="goRes" data-v="'+h.i+'"><span class="micro">'+esc(h.x.type)+'</span><b>'+esc(h.x.title)+'</b><span class="micro">'+esc(snippet(h.x.text, terms))+'</span></button>';
+  }).join("") : '<div class="res"><b>Không tìm thấy</b><span class="micro">Thử từ khóa ngắn hơn, ví dụ: \"8%\", \"dieu 18\", \"quan tai vien\".</span></div>';
+}
+var hitEl = null;
+function go(g){
+  $("results").hidden = true;
+  V.tab = g.tab;
+  if (g.lesson) V.lesson = g.lesson;
+  if (g.filt){ V.deFilter = g.filt; V.deCh = "all"; }
+  if (g.fc !== undefined){ V.sub = "fc"; V.fcCh = "all"; V.fcOnlyNew = false; V.fcIdx = g.fc; V.fcBack = false; }
+  render();
+  if (g.el){
+    var el = $(g.el);
+    if (el){ if (hitEl) hitEl.classList.remove("hit"); el.classList.add("hit"); hitEl = el; el.scrollIntoView({block:"start"}); }
+  } else window.scrollTo(0,0);
+}
+
+/* ---------- Render chung ---------- */
+function render(){
+  S.last = { tab:V.tab, lesson:V.lesson }; save();
+  renderTabs(); renderProg();
+  var m = $("main");
+  if (V.tab==="hoc") m.innerHTML = renderHoc();
+  else if (V.tab==="tam") m.innerHTML = renderTam();
+  else if (V.tab==="de") m.innerHTML = renderDe();
+  else m.innerHTML = renderLuyen();
+}
+
+function answer(i){
+  var R = V.quizRun; if (!R || R.i>=R.list.length || R.ans[R.i]!==undefined) return;
+  R.ans[R.i] = i;
+  var q = R.list[R.i]; S.quiz[q.ch] = S.quiz[q.ch] || {r:0,t:0}; S.quiz[q.ch].t++; if (i===q.a) S.quiz[q.ch].r++;
+  save(); render();
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-act]"); if (!b) return;
+  var a = b.getAttribute("data-act"), v = b.getAttribute("data-v");
+  if (a==="tab"){ V.tab = v; render(); window.scrollTo(0,0); }
+  else if (a==="les" || a==="goles"){ V.tab="hoc"; V.lesson = v; render(); window.scrollTo(0,0); }
+  else if (a==="gochap"){ V.tab="hoc"; V.lesson = chapById(v).lessons[0].id; render(); window.scrollTo(0,0); }
+  else if (a==="done"){ if (S.done[v]) delete S.done[v]; else S.done[v] = true; save(); render(); }
+  else if (a==="sol"){ openSol[v] = !openSol[v]; var y = window.scrollY; render(); window.scrollTo(0,y); }
+  else if (a==="openAll"){
+    var keys = [];
+    D.deThat.parts.forEach(function(p){ p.qs.forEach(function(q){ keys.push(q.id); }); });
+    D.nhanDinh.forEach(function(q){ keys.push(q.id); });
+    D.tinhHuong.forEach(function(t){ t.hoi.forEach(function(x,j){ keys.push(t.id+'-'+j); }); });
+    var allOpen = keys.every(function(k){ return openSol[k]; });
+    keys.forEach(function(k){ openSol[k] = !allOpen; }); render();
+  }
+  else if (a==="deF"){ V.deFilter = v; render(); }
+  else if (a==="deC"){ V.deCh = v; render(); }
+  else if (a==="sub"){ V.sub = v; render(); }
+  else if (a==="qCh"){ V.qCh = v; render(); }
+  else if (a==="qStart"){ V.quizRun = { list: shuffle(D.quiz.filter(function(q){ return V.qCh==="all"||q.ch===V.qCh; })), i:0, ans:[] }; render(); }
+  else if (a==="qAns"){ answer(+v); }
+  else if (a==="qNext"){ V.quizRun.i++; render(); }
+  else if (a==="qReset"){ V.quizRun = null; render(); }
+  else if (a==="fcCh"){ V.fcCh = v; V.fcIdx = 0; V.fcBack = false; render(); }
+  else if (a==="fcNew"){ V.fcOnlyNew = !V.fcOnlyNew; V.fcIdx = 0; V.fcBack = false; render(); }
+  else if (a==="fcFlip"){ V.fcBack = !V.fcBack; render(); }
+  else if (a==="fcKnow"){
+    var list = fcList(), x = list[V.fcIdx];
+    if (x){ if (v==="1") S.known[x.i] = true; else delete S.known[x.i]; save(); }
+    V.fcBack = false;
+    var nl = fcList();
+    if (V.fcOnlyNew && v==="1"){ if (V.fcIdx >= nl.length) V.fcIdx = 0; }
+    else V.fcIdx = nl.length ? (V.fcIdx+1) % nl.length : 0;
+    render();
+  }
+  else if (a==="fcShuffle"){ var n = fcList().length; V.fcIdx = n ? Math.floor(Math.random()*n) : 0; V.fcBack = false; render(); }
+  else if (a==="resetStats"){ S.quiz = {}; S.known = {}; save(); render(); }
+  else if (a==="goRes"){ go(IDX[+v].go); }
+});
+document.addEventListener("change", function(e){
+  if (e.target.getAttribute("data-act")==="lesSel"){ V.lesson = e.target.value; render(); window.scrollTo(0,0); }
+});
+$("q").addEventListener("input", doSearch);
+$("q").addEventListener("focus", doSearch);
+document.addEventListener("click", function(e){ if (!e.target.closest(".search")) $("results").hidden = true; }, true);
+document.addEventListener("keydown", function(e){
+  if (e.target.tagName==="INPUT" || e.target.tagName==="SELECT") { if (e.key==="Escape"){ $("results").hidden = true; e.target.blur(); } return; }
+  if (V.tab!=="luyen") return;
+  if (V.sub==="quiz" && V.quizRun && V.quizRun.i < V.quizRun.list.length){
+    var k = e.key.toUpperCase();
+    if ("ABCD".indexOf(k)>=0 && k.length===1){ var i = "ABCD".indexOf(k); if (i < V.quizRun.list[V.quizRun.i].o.length) answer(i); }
+    else if (e.key==="Enter" && V.quizRun.ans[V.quizRun.i]!==undefined){ V.quizRun.i++; render(); }
+  } else if (V.sub==="fc" && e.key===" "){ e.preventDefault(); V.fcBack = !V.fcBack; render(); }
+});
+render();
+})();
+</script>
+</body>
+</html>

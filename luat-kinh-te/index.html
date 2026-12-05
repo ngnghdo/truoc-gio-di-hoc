@@ -7,13 +7,13 @@
 <meta name="description" content="Phòng học Luật Kinh tế cho sinh viên Học viện Ngân hàng: bài giảng 4 chương, đề thật có lời giải, tình huống, quiz, flashcard.">
 <style>
 :root{
-  --n1:#22268a; --n2:#3d45b5; --n3:#e9eaf8;
-  --a1:#8a6100; --a2:#f2b51c; --a3:#fdf5dc;
+  --n1:#1f3b3f; --n2:#4f7479; --n3:#e3ecea;
+  --a1:#8a5a2b; --a2:#e2c08f; --a3:#f6f1e7;
   --f1:13px; --f2:17px; --f3:21px; --f4:29px;
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:150px}
-body{margin:0;font-family:"Times New Roman",Times,serif;font-weight:400;font-size:var(--f2);line-height:1.6;color:var(--n1);background:#fff}
+body{margin:0;font-family:"Times New Roman",Times,serif;font-weight:400;font-size:var(--f2);line-height:1.6;color:var(--n1);background:var(--a3)}
 b,strong,h1,h2,h3,th{font-weight:700}
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left}
@@ -22,7 +22,7 @@ input,select{font:inherit;color:var(--n1)}
 .on-dark .micro,.top .micro{color:var(--n3)}
 
 /* Header */
-.top{background:radial-gradient(ellipse 70% 140% at 50% 0%,var(--n2) 0%,var(--n1) 60%);color:#fff;position:sticky;top:0;z-index:20}
+.top{background:var(--n1);color:#fff;position:sticky;top:0;z-index:20}
 .brand .micro{color:var(--a2);font-weight:700;letter-spacing:.3px}
 .top-in{max-width:1180px;margin:0 auto;padding:14px 18px 0}
 .row1{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
@@ -36,15 +36,15 @@ input,select{font:inherit;color:var(--n1)}
 .tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto;padding-bottom:0}
 .tab{padding:9px 14px 8px;border-radius:6px 6px 0 0;color:#fff;min-width:150px}
 .tab b{display:block}
-.tab.on{background:#fff;color:var(--n1)}
+.tab.on{background:var(--a3);color:var(--n1)}
 .tab.on .micro{color:var(--n2)}
 
 /* Search results */
-.results{position:absolute;left:0;right:0;top:44px;background:#fff;color:var(--n1);border-radius:6px;box-shadow:0 8px 24px rgba(34,38,138,.25);max-height:65vh;overflow:auto;z-index:30;padding:6px}
+.results{position:absolute;left:0;right:0;top:44px;background:#fff;color:var(--n1);border-radius:6px;box-shadow:0 8px 24px rgba(31,59,63,.22);max-height:65vh;overflow:auto;z-index:30;padding:6px}
 .res{display:block;width:100%;padding:8px 10px;border-radius:6px}
 .res:hover,.res:focus{background:var(--n3)}
 .res .micro{color:var(--n2)}
-.hit,.card.hit,.q.hit{background:var(--a3)}
+.hit,.card.hit,.q.hit{background:var(--a2)}
 
 /* Layout */
 .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
@@ -69,14 +69,14 @@ h2{font-size:var(--f3);line-height:1.35}
 .card h3{font-size:var(--f3);line-height:1.35}
 .step{margin-top:10px}
 .step>b{display:block;font-size:var(--f1);color:var(--n2)}
-.step.trap{background:var(--a3);border-radius:6px;padding:8px 12px;margin-top:12px}
+.step.trap{background:#fff;border-radius:6px;padding:8px 12px;margin-top:12px}
 .step.trap>b{color:var(--a1)}
-.note{background:var(--a3);border-radius:8px;padding:14px 18px;margin-top:18px}
+.note{background:#fff;border-radius:8px;padding:14px 18px;margin-top:18px}
 .note>b{color:var(--a1);display:block}
 .tbl{overflow-x:auto;margin-top:16px}
 .tbl table{border-collapse:collapse;width:100%;min-width:560px}
 .tbl th{background:var(--n1);color:#fff;text-align:left;padding:8px 10px;vertical-align:top}
-.tbl td{padding:8px 10px;vertical-align:top}
+.tbl td{padding:8px 10px;vertical-align:top;background:#fff}
 .tbl tr:nth-child(even) td{background:var(--n3)}
 .tbl td:first-child{font-weight:700}
 .cap{margin-bottom:6px}
@@ -93,7 +93,7 @@ h2{font-size:var(--f3);line-height:1.35}
 
 /* Đề, lời giải */
 .q{background:var(--n3);border-radius:8px;padding:16px 18px;margin-top:14px}
-.q .tag{display:inline-block;font-size:var(--f1);font-weight:700;color:var(--a1);background:var(--a3);border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.q .tag{display:inline-block;font-size:var(--f1);font-weight:700;color:var(--n1);background:var(--a2);border-radius:4px;padding:1px 7px;margin-bottom:6px}
 .sol{background:#fff;border-radius:6px;padding:12px 14px;margin-top:12px}
 .q .btn.soft,.card .btn.soft{background:#fff}
 .sol .step:first-child{margin-top:0}
@@ -104,10 +104,10 @@ h2{font-size:var(--f3);line-height:1.35}
 .opt{display:block;width:100%;background:#fff;border-radius:6px;padding:10px 12px;margin-top:8px}
 .opt:hover{background:var(--n3)}
 .opt.right{background:var(--n1);color:#fff}
-.opt.wrong{background:var(--a3);color:var(--a1);font-weight:700}
+.opt.wrong{background:var(--a2);color:var(--n1);font-weight:700}
 .opt[disabled]{cursor:default}
 .fc{background:var(--n1);color:#fff;border-radius:10px;padding:28px 24px;min-height:190px;margin-top:16px}
-.fc.back{background:var(--a3);color:var(--n1)}
+.fc.back{background:#fff;color:var(--n1)}
 .fc .micro{color:var(--n3)}
 .fc.back .micro{color:var(--a1)}
 .big{font-size:var(--f3);line-height:1.45;font-weight:700;margin-top:6px}

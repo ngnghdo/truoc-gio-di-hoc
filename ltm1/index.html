@@ -956,7 +956,7 @@ function drawCircuit(circ, opt = {}) {
         const v = opt.values !== false ? valTxt(circ, it.e) : '';
         const lab = it.e.k === 'L' && ac ? lblSvg(it.e.n, ac, 'L') : lblSvg(it.e.n, ac, it.e.k);
         const dep = it.e.k === 'Jd' || it.e.k === 'Ed';
-        text(lx, ly, lab + (dep ? `<tspan class="lv2" dx="3">${ctrlStr(it.e, ac)}</tspan>` : ''), anc, 'lb');
+        text(lx, ly, lab + (dep ? `<tspan class="lv2" dx="3">${ctrlStr(it.e, ac, circ)}</tspan>` : ''), anc, 'lb');
         if (v) text(lx, ly + (side === 'u' ? 0.21 : 0.25), esc(v), anc, 'lv');
         // coupling dot
         if (it.e.dot) {
@@ -1051,8 +1051,9 @@ function drawCircuit(circ, opt = {}) {
   const defs = `<defs><marker id="mh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1565c0"/></marker><marker id="la" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#c2185b"/></marker><marker id="lax" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#ef6c00"/></marker></defs>`;
   return `<svg class="ckt" viewBox="${vb}" width="${f2(W)}" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg">${defs}${parts.join('')}${top.join('')}${labels.join('')}</svg>`;
 }
-function ctrlStr(e, ac) {
-  const g = { alpha: 'α', beta: 'β', mu: 'μ', gamma: 'γ' }[e.g] || e.g;
+function ctrlStr(e, ac, circ) {
+  const pt = circ && circ.params[e.g] && circ.params[e.g].tex;
+  const g = { alpha: 'α', beta: 'β', mu: 'μ', gamma: 'γ' }[e.g] || (pt && !pt.includes('\\') ? pt : e.g);
   const c = e.ctrl; let x;
   if (c.k === 'I') x = (ac ? 'İ' : 'I') + c.br; else if (c.k === 'V') x = (ac ? 'U̇' : 'U') + c.name; else x = (ac ? 'U̇' : 'U') + (c.name || c.el);
   return esc(`= ${(c.s || 1) < 0 ? '−' : ''}${g}·${x}`);
@@ -1662,7 +1663,77 @@ P.push({
   thev: { a: 'x', b: 'c', remove: '4', ask: 'maxP', zt: { p: ['R3', { s: ['R2', 'R6'] }] } },
 });
 
-const ORDER = ['dc1', 'dc2', 'dc3', 'dc4', 'dc5', 'dc6', 'ac1', 'ac2', 'ac3', 'ac4', 'ac5', 'm1', 'm2', 'm3', 'm4', 'gk5', 'gk2', 'gk3', 'gk4', 'gk8', 'gk9', 'gk6a', 'gk10', 'gk1'];
+/* ===== GIỮA KỲ 2024.1 (02/12/2024) – Đề 01, 02 ===== */
+const topo24 = (o) => {
+  const ac = !!o.ac, Z = (n) => ac ? { k: 'Z', n: 'Z' + n } : { k: 'R', n: 'R' + n };
+  const br = [];
+  const b1 = { id: '1', n: ['b', 'a'], p: [[0, 1.2], [0, 4]], els: [Z(1), o.E1dep ? { k: 'Ed', n: 'E1', g: o.E1dep, ctrl: { k: 'I', br: '5' }, dir: 1 } : { k: 'E', n: 'E1', dir: 1 }], ia: { seg: 0, t: 0.1 } };
+  b1.els[0].t = 0.3; b1.els[0].lbl = 'l'; b1.els[1].t = 0.72; b1.els[1].lbl = 'l';
+  br.push(b1);
+  if (o.b2 !== 'none') br.push({ id: '2', n: ['b', 'a'], p: [[1.4, 1.2], [1.4, 4]], els: [o.b2 || Z(2)], ia: { seg: 0, t: 0.12 } });
+  br.push({ id: '3', n: ['b', 'c'], p: [[1.4, 1.2], [4.4, 1.2]], els: [Object.assign(Z(3), { t: 0.6 })], ia: { seg: 0, t: 0.15 } });
+  br.push({ id: '7', n: ['b', 'c'], p: [[0, 1.2], [0, 0], [4.4, 0], [4.4, 1.2]], els: [o.J7dep ? { k: 'Jd', n: 'J7', g: o.J7dep, ctrl: { k: 'I', br: '5' }, seg: 1 } : { k: 'J', n: 'J7', seg: 1 }] });
+  br.push({ id: '4', n: ['a', 'c'], p: [[1.4, 4], [4.4, 1.2]], els: [{ k: 'J', n: 'J4', t: 0.32, lbl: 'l' }, Object.assign(Z(4), { t: 0.72, lbl: 'l' })] });
+  br.push({ id: '5', n: ['a', 'd'], p: [[1.4, 4], [4.4, 4]], els: [Object.assign(Z(5), { t: 0.6, lbl: 'd' })], ia: { seg: 0, t: 0.18 } });
+  br.push({ id: '6', n: ['d', 'c'], p: [[4.4, 4], [4.4, 1.2]], els: [{ k: 'E', n: 'E6', dir: 1, lbl: 'l' }], ia: { seg: 0, t: 0.15 } });
+  br.push({ id: '8', n: ['c', 'd'], p: [[4.4, 1.2], [5.8, 1.2], [5.8, 4], [4.4, 4]], els: [Object.assign(Z(8), { seg: 1 })], ia: { seg: 1, t: 0.15 } });
+  const has2 = o.b2 !== 'none' && !(o.b2 && o.b2.k === 'C');
+  const loops = has2 ? [{ id: 'a', br: [['1', 1], ['2', -1]], c: [0.7, 2.6] }, { id: 'b', br: [['3', 1], ['8', 1], ['5', -1], ['2', -1]], c: [3.4, 2.2] }, { id: 'c', br: [['6', 1], ['8', 1]], c: [5.1, 2.6] }]
+    : [{ id: 'a', br: [['1', 1], ['5', 1], ['6', 1], ['3', -1]], c: [0.7, 2.6] }, { id: 'c', br: [['6', 1], ['8', 1]], c: [5.1, 2.6] }];
+  const xa = has2 ? [{ j: '7', id: 'd', br: [['7', 1], ['8', 1], ['5', -1], ['2', -1]], c: [2.2, 0.6], r: 0.25 }, { j: '4', id: 'e', br: [['4', 1], ['8', 1], ['5', -1]], c: [3.6, 3.4], r: 0.25 }]
+    : [{ j: '7', id: 'd', br: [['7', 1], ['8', 1], ['5', -1], ['1', -1]], c: [2.2, 0.6], r: 0.25 }, { j: '4', id: 'e', br: [['4', 1], ['8', 1], ['5', -1]], c: [3.6, 3.4], r: 0.25 }];
+  return {
+    ac, ch: 'Giữa kỳ 2024.1', gk: true,
+    nodes: {
+      a: { bus: [[0, 4], [1.4, 4]], dot: [[1.4, 4]], lbl: [1.4, 4, 'a', 's'] }, b: { bus: [[0, 1.2], [1.4, 1.2]], dot: [[1.4, 1.2]], lbl: [1.4, 1.2, 'b', 'n'] },
+      c: { bus: [[4.4, 1.2]], dot: [[4.4, 1.2]], lbl: [4.4, 1.2, 'c', 'ne'] }, d: { bus: [[4.4, 4]], dot: [[4.4, 4]], lbl: [4.4, 4, 'd', 's'] },
+    },
+    ground: 'd', branches: br, loops, xa,
+  };
+};
+const SRC24 = (de, cau) => `Đề thi giữa kỳ LTM1 kỳ 2024.1, ngày thi 02/12/2024, Đề ${de}, Câu ${cau} (4,5 điểm) – CBGD Đỗ Tuấn Anh.`;
+P.push(Object.assign(topo24({ J7dep: 'alpha' }), {
+  id: 'g24a1a', title: 'Giữa kỳ 2024.1 · 02/12/2024 · Đề 01 · Câu 1a: hệ phương trình thế nút, J₇ = α·I₅',
+  src: SRC24('01', '1') + ' Đề không cho R₂ (câu b thay R₂ bằng L₂) → web giả thiết R₂ = 2 Ω chỉ để thay số kiểm chứng. Đáp án: tab Điện thế nút, bước 3–4 (dạng chữ).',
+  text: 'Cho mạch điện một chiều như Hình 1.<br>a) Lập hệ phương trình điện thế nút của mạch với $J_7 = \\alpha\\cdot I_5$.',
+  params: { E1: { v: 10 }, R1: { v: 1.2 }, R2: { v: 2 }, R3: { v: 3.4 }, J4: { v: 4.5 }, R4: { v: 4 }, R5: { v: 5 }, E6: { v: 6 }, R8: { v: 8.8 }, alpha: { v: 0.2 } },
+}));
+P.push(Object.assign(topo24({ J7dep: 'alpha', b2: { k: 'L', n: 'L2' } }), {
+  id: 'g24a1b', title: 'Giữa kỳ 2024.1 · 02/12/2024 · Đề 01 · Câu 1b: thay R₂ bằng L₂ = 2 H, tính P trên R₃',
+  src: SRC24('01', '1') + ' Đáp án: tab Điện thế nút (siêu nút a–b) và tab Công suất (dòng R₃).',
+  text: 'b) Cho thông số mạch: $E_1 = 10$ V; $R_1 = 1{,}2\\,\\Omega$; $R_3 = 3{,}4\\,\\Omega$; $J_4 = 4{,}5$ A; $R_4 = 4\\,\\Omega$; $R_5 = 5\\,\\Omega$; $E_6 = 6$ V; $R_8 = 8{,}8\\,\\Omega$; $\\alpha = 0{,}2$.<br>Tính công suất tiêu thụ trên điện trở $R_3$ khi thay điện trở $R_2$ bằng một cuộn cảm: $L_2 = 2H$.',
+  dc_reduce: true,
+  params: { E1: { v: 10 }, R1: { v: 1.2 }, L2: { L: 2 }, R3: { v: 3.4 }, J4: { v: 4.5 }, R4: { v: 4 }, R5: { v: 5 }, E6: { v: 6 }, R8: { v: 8.8 }, alpha: { v: 0.2 } },
+}));
+P.push(Object.assign(topo24({ ac: true, J7dep: 'alpha' }), {
+  id: 'g24a2', title: 'Giữa kỳ 2024.1 · 02/12/2024 · Đề 01 · Câu 2: tìm Z₃ hòa hợp, P max (J̇₇ = 0,2·İ₅)',
+  src: SRC24('01', '2') + ' Đáp án: tab Thévenin & hòa hợp tải (cửa b–c).',
+  text: 'Cho mạch điện xoay chiều như Hình 2.<br>Các thông số của mạch:<br>$\\dot E_1 = 11\\angle 11^\\circ$ V; $Z_1 = 1 + j1{,}1\\,\\Omega$; $Z_2 = 10 + j2\\,\\Omega$; $Z_3 = 3 + j3{,}3\\,\\Omega$; $\\dot J_4 = 4\\angle -4^\\circ$ A; $Z_4 = 4 - j4{,}4\\,\\Omega$; $Z_5 = 10 + j5{,}5\\,\\Omega$; $\\dot E_6 = 6\\angle 6^\\circ$ V; $\\dot J_7 = 0{,}2\\dot I_5$; $Z_8 = 8 + j8\\,\\Omega$.<br>a) Tìm $Z_3$ để công suất truyền đến trở kháng này là lớn nhất.<br>b) Tính công suất đó.',
+  params: { E1: { m: 11, ph: 11 }, Z1: { z: [1, 1.1] }, Z2: { z: [10, 2] }, Z3: { z: [3, 3.3] }, J4: { m: 4, ph: -4 }, Z4: { z: [4, -4.4] }, Z5: { z: [10, 5.5] }, E6: { m: 6, ph: 6 }, Z8: { z: [8, 8] }, alpha: { v: 0.2 } },
+  thev: { a: 'b', b: 'c', remove: '3', ask: 'maxP' },
+}));
+P.push(Object.assign(topo24({ E1dep: 'alpha' }), {
+  id: 'g24b1a', title: 'Giữa kỳ 2024.1 · 02/12/2024 · Đề 02 · Câu 1a: hệ phương trình thế nút, E₁ = α·I₅',
+  src: SRC24('02', '1') + ' Đề không cho R₂ (câu b thay R₂ bằng C₂) → web giả thiết R₂ = 2 Ω chỉ để thay số kiểm chứng. Đáp án: tab Điện thế nút, bước 3–4 (dạng chữ).',
+  text: 'Cho mạch điện một chiều như Hình 1.<br>a) Lập hệ phương trình điện thế nút của mạch với $E_1 = \\alpha\\cdot I_5$.',
+  params: { alpha: { v: 0.2 }, R1: { v: 1.2 }, R2: { v: 2 }, R3: { v: 3.4 }, J4: { v: 4.5 }, R4: { v: 4 }, R5: { v: 5 }, E6: { v: 6 }, J7: { v: 0.7 }, R8: { v: 8.8 } },
+}));
+P.push(Object.assign(topo24({ E1dep: 'alpha', b2: { k: 'C', n: 'C2' } }), {
+  id: 'g24b1b', title: 'Giữa kỳ 2024.1 · 02/12/2024 · Đề 02 · Câu 1b: thay R₂ bằng C₂ = 2 F, tính P trên R₃',
+  src: SRC24('02', '1') + ' Đáp án: tab Điện thế nút và tab Công suất (dòng R₃).',
+  text: 'b) Cho thông số mạch: $\\alpha = 0{,}2$; $R_1 = 1{,}2\\,\\Omega$; $R_3 = 3{,}4\\,\\Omega$; $J_4 = 4{,}5$ A; $R_4 = 4\\,\\Omega$; $R_5 = 5\\,\\Omega$; $E_6 = 6$ V; $J_7 = 0{,}7$ A; $R_8 = 8{,}8\\,\\Omega$.<br>Tính công suất tiêu thụ trên điện trở $R_3$ khi thay điện trở $R_2$ bằng một tụ điện: $C_2 = 2F$.',
+  dc_reduce: true,
+  params: { alpha: { v: 0.2 }, R1: { v: 1.2 }, C2: { C: 2 }, R3: { v: 3.4 }, J4: { v: 4.5 }, R4: { v: 4 }, R5: { v: 5 }, E6: { v: 6 }, J7: { v: 0.7 }, R8: { v: 8.8 } },
+}));
+P.push(Object.assign(topo24({ ac: true, E1dep: 'k' }), {
+  id: 'g24b2', title: 'Giữa kỳ 2024.1 · 02/12/2024 · Đề 02 · Câu 2: tìm Z₃ hòa hợp, P max (Ė₁ = 5·İ₅)',
+  src: SRC24('02', '2') + ' Đáp án: tab Thévenin & hòa hợp tải (cửa b–c).',
+  text: 'Cho mạch điện xoay chiều như Hình 2.<br>Các thông số của mạch:<br>$\\dot E_1 = 5\\cdot\\dot I_5$ V; $Z_1 = 1 + j1{,}1\\,\\Omega$; $Z_2 = 10 + j2\\,\\Omega$; $Z_3 = 3 + j3{,}3\\,\\Omega$; $\\dot J_4 = 4\\angle -4^\\circ$ A; $Z_4 = 4 - j4{,}4\\,\\Omega$; $Z_5 = 10 + j5{,}5\\,\\Omega$; $\\dot E_6 = 6\\angle 6^\\circ$ V; $\\dot J_7 = 7\\angle -7^\\circ$ A; $Z_8 = 8 + j8\\,\\Omega$.<br>a) Tìm $Z_3$ để công suất truyền đến trở kháng này là lớn nhất.<br>b) Tính công suất đó.',
+  params: { k: { v: 5, tex: '5' }, Z1: { z: [1, 1.1] }, Z2: { z: [10, 2] }, Z3: { z: [3, 3.3] }, J4: { m: 4, ph: -4 }, Z4: { z: [4, -4.4] }, Z5: { z: [10, 5.5] }, E6: { m: 6, ph: 6 }, J7: { m: 7, ph: -7 }, Z8: { z: [8, 8] } },
+  thev: { a: 'b', b: 'c', remove: '3', ask: 'maxP' },
+}));
+
+const ORDER = ['dc1', 'dc2', 'dc3', 'dc4', 'dc5', 'dc6', 'ac1', 'ac2', 'ac3', 'ac4', 'ac5', 'm1', 'm2', 'm3', 'm4', 'gk5', 'gk2', 'gk3', 'gk4', 'gk8', 'gk9', 'gk6a', 'gk10', 'gk1', 'g24a1a', 'g24a1b', 'g24a2', 'g24b1a', 'g24b1b', 'g24b2'];
 for (let i = P.length - 1; i >= 0; i--) if (!ORDER.includes(P[i].id)) P.splice(i, 1);
 P.sort((x, y) => ORDER.indexOf(x.id) - ORDER.indexOf(y.id));
 G.PROBLEMS = P;

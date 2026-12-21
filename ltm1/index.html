@@ -1702,7 +1702,7 @@ P.push(Object.assign(topo24({ J7dep: 'alpha', b2: { k: 'L', n: 'L2' } }), {
   id: 'g24a1b', title: 'Giữa kỳ 2024.1 · 02/12/2024 · Đề 01 · Câu 1b: thay R₂ bằng L₂ = 2 H, tính P trên R₃',
   src: SRC24('01', '1') + ' Đáp án: tab Điện thế nút (siêu nút a–b) và tab Công suất (dòng R₃).',
   text: 'b) Cho thông số mạch: $E_1 = 10$ V; $R_1 = 1{,}2\\,\\Omega$; $R_3 = 3{,}4\\,\\Omega$; $J_4 = 4{,}5$ A; $R_4 = 4\\,\\Omega$; $R_5 = 5\\,\\Omega$; $E_6 = 6$ V; $R_8 = 8{,}8\\,\\Omega$; $\\alpha = 0{,}2$.<br>Tính công suất tiêu thụ trên điện trở $R_3$ khi thay điện trở $R_2$ bằng một cuộn cảm: $L_2 = 2H$.',
-  dc_reduce: true,
+  dc_reduce: true, ground: 'a',
   params: { E1: { v: 10 }, R1: { v: 1.2 }, L2: { L: 2 }, R3: { v: 3.4 }, J4: { v: 4.5 }, R4: { v: 4 }, R5: { v: 5 }, E6: { v: 6 }, R8: { v: 8.8 }, alpha: { v: 0.2 } },
 }));
 P.push(Object.assign(topo24({ ac: true, J7dep: 'alpha' }), {
@@ -2058,7 +2058,7 @@ function renderNode(ctx, R) {
   let b1 = `<p>Chọn nút <b>${gnd.join(', ')}</b> làm nút gốc: ${M(gnd.map(Vt).join(' = ') + ' = 0')}. Ẩn: điện thế các nút còn lại ${M(unk.map(u => L.utexOf(ctx, u)).join(',\\ ') || '\\text{(không có)}')}.</p>`;
   const sup = no.gl.filter(G => G.ns.length > 1);
   if (sup.length) {
-    b1 += '<p><b>Siêu nút</b> (các nút nối với nhau trực tiếp chỉ bằng nguồn áp): điện thế của chúng phụ thuộc nhau nên giảm được ẩn:</p><ul>';
+    b1 += '<p><b>Siêu nút</b> (các nút nối với nhau trực tiếp chỉ bằng nguồn áp hoặc dây nối tắt): điện thế của chúng phụ thuộc nhau nên giảm được ẩn:</p><ul>';
     for (const G of sup) b1 += `<li>{${G.ns.join(', ')}}: ${M(G.ns.filter(n => n !== G.rep).map(n => Vt(n) + ' = ' + L.lfTex(ctx, no.Vlf[n])).join(';\\ '))}</li>`;
     b1 += '</ul>' + tip('Viết K1 cho cả siêu nút (coi cả cụm như một nút lớn); dòng qua nguồn áp nối các nút trong siêu nút tính sau cùng bằng K1.');
   }
@@ -2072,7 +2072,7 @@ function renderNode(ctx, R) {
         lines.push(`${nm(ctx, je.sym)} &= ${(c.s || 1) < 0 ? '-' : ''}${ctx.S[je.g].tex}\\cdot ${ctl} = ${lfT} \\quad(\\text{nguồn dòng phụ thuộc: thay } ${ctl} \\text{ theo điện thế nút})`); }
       else lines.push(`${curTex(ctx, b.id)} &= ${lfT} \\quad(\\text{nhánh nguồn dòng})`);
       continue; }
-    if (!b.passive.length) { lines.push(`${curTex(ctx, b.id)} &: \\text{nhánh chỉ có nguồn áp → tính sau bằng K1}`); continue; }
+    if (!b.passive.length) { lines.push(`${curTex(ctx, b.id)} &: \\text{${b.srcs.length ? 'nhánh chỉ có nguồn áp' : 'nhánh nối tắt (cuộn cảm ở chế độ một chiều)'} → tính sau bằng K1}`); continue; }
     const num = no.numLF[b.id]; const zs = b.passive.length === 1 ? elTex(ctx, b.passive[0]) : L.symTex(ctx, no.comp[b.id]);
     let gen = Vt(b.n[0]) + ' - ' + Vt(b.n[1]); for (const s of b.srcs) gen += (s.dir > 0 ? ' + ' : ' - ') + nm(ctx, s.sym);
     exprT[b.id] = `\\frac{${L.lfTex(ctx, num)}}{${zs}}`;

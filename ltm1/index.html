@@ -2064,12 +2064,18 @@ function renderNode(ctx, R) {
   }
   h += step('Chọn nút gốc và các ẩn điện thế nút', b1);
   // branch currents
-  const lines = [];
+  const lines = []; const exprT = {};
   for (const b of ctx.active) {
-    if (b.isJ) { lines.push(`${L.curNameTex(ctx, b.id) === curTex(ctx, b.id) ? curTex(ctx, b.id) : curTex(ctx, b.id)} &= ${L.lfTex(ctx, no.brI[b.id])} \\quad(\\text{nhánh nguồn dòng})`); continue; }
+    if (b.isJ) {
+      const je = b.jel; const lfT = L.lfTex(ctx, no.brI[b.id]); exprT[b.id] = lfT;
+      if (je && je.k === 'Jd') { const c = je.ctrl; const ctl = c.k === 'I' ? L.curNameTex(ctx, c.br) : c.k === 'V' ? ctx.dotX('U') + '_{' + c.name + '}' : ctx.utex(ctx.els[c.el].el);
+        lines.push(`${nm(ctx, je.sym)} &= ${(c.s || 1) < 0 ? '-' : ''}${ctx.S[je.g].tex}\\cdot ${ctl} = ${lfT} \\quad(\\text{nguồn dòng phụ thuộc: thay } ${ctl} \\text{ theo điện thế nút})`); }
+      else lines.push(`${curTex(ctx, b.id)} &= ${lfT} \\quad(\\text{nhánh nguồn dòng})`);
+      continue; }
     if (!b.passive.length) { lines.push(`${curTex(ctx, b.id)} &: \\text{nhánh chỉ có nguồn áp → tính sau bằng K1}`); continue; }
     const num = no.numLF[b.id]; const zs = b.passive.length === 1 ? elTex(ctx, b.passive[0]) : L.symTex(ctx, no.comp[b.id]);
     let gen = Vt(b.n[0]) + ' - ' + Vt(b.n[1]); for (const s of b.srcs) gen += (s.dir > 0 ? ' + ' : ' - ') + nm(ctx, s.sym);
+    exprT[b.id] = `\\frac{${L.lfTex(ctx, num)}}{${zs}}`;
     lines.push(`${curTex(ctx, b.id)} &= \\frac{${gen}}{${zs}} = \\frac{${L.lfTex(ctx, num)}}{${zs}}`);
   }
   let b2 = '<p>Dòng mỗi nhánh (theo chiều đã chọn từ nút đầu → nút cuối) viết theo điện thế hai đầu nhánh:</p>' + D(L.aligned(lines));
@@ -2080,9 +2086,10 @@ function renderNode(ctx, R) {
   no.eqInfo.forEach(e => {
     const name = e.G.ns.length > 1 ? 'siêu nút {' + e.G.ns.join(', ') + '}' : 'nút ' + e.G.rep;
     const nmx = b => L.curNameTex(ctx, b.id);
-    b3 += `<li>K1 cho <b>${name}</b>: ${M((e.ins.map(nmx).join(' + ') || '0') + ' = ' + (e.outs.map(nmx).join(' + ') || '0'))}<br>⇒ ${M(L.eqTex(ctx, L.ordLF(e.lf, unk)))}</li>`;
+    const sub = arr => arr.length ? arr.map(b => exprT[b.id] ? (/^[^+\-]*$/.test(exprT[b.id].replace(/^-/, '')) || exprT[b.id].startsWith('\\frac') ? exprT[b.id] : '\\left(' + exprT[b.id] + '\\right)') : nmx(b)).join(' + ').replace(/\+ -/g, '- ') : '0';
+    b3 += `<li>K1 cho <b>${name}</b>: ${M((e.ins.map(nmx).join(' + ') || '0') + ' = ' + (e.outs.map(nmx).join(' + ') || '0'))}<br>⇒ ${M(sub(e.ins) + ' = ' + sub(e.outs))}<br>⇒ ${M(L.eqTex(ctx, L.ordLF(e.lf, unk)))}</li>`;
   });
-  b3 += '</ul>' + tip('Thay các biểu thức dòng nhánh vào K1, gom hệ số theo từng điện thế nút. Hệ số của ẩn “chính” của nút = tổng các tổng dẫn nối vào nút; hệ số chéo = −(tổng dẫn nối giữa hai nút).');
+  b3 += '</ul>' + tip('Thay các biểu thức dòng nhánh vào K1, gom hệ số theo từng điện thế nút. Hệ số của ẩn “chính” của nút = tổng các tổng dẫn nối vào nút; hệ số chéo = −(tổng dẫn nối giữa hai nút).' + (ctx.active.some(b => b.isJ && b.jel && b.jel.k === 'Jd') ? ' Nguồn dòng phụ thuộc: thay đại lượng điều khiển theo điện thế nút (bước 2) rồi mới gom, nên hệ số của nó xuất hiện trong hệ số của ẩn (không còn nằm ở vế phải như nguồn độc lập); vì vậy hệ không còn đối xứng.' : ''));
   h += step('Viết K1 cho các nút ẩn và thế biểu thức dòng nhánh', b3);
   let b4 = unk.length ? '<p>Hệ phương trình điện thế nút:</p>' + sysSym(ctx, no.eqs, unk) + '<p>Thay số:</p>' + sysNum(ctx, no.eqs, unk) + solveHint(ctx, unk.length) + solList(ctx, no.sol, unk, unitV) + verifyEqs(ctx, no.eqs, unk, no.sol, no.eqInfo.map(e => 'K1 ' + (e.G.ns.length > 1 ? 'siêu nút' : 'nút ' + e.G.rep))) : '<p>Không có ẩn.</p>';
   const others = Object.keys(no.V).filter(n => !unk.includes('V:' + n));

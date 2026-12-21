@@ -990,8 +990,8 @@ function drawCircuit(circ, opt = {}) {
     }
   };
   for (const b of circ.branches) drawBranch(b, b._short ? 'sc' : 'w');
-  for (const b of (circ._offBr || [])) { const bb2 = { ...b, els: [] }; drawBranch(bb2, 'off'); const m = b.p[Math.floor(b.p.length / 2) - (b.p.length % 2 ? 0 : 1)], m2 = b.p[Math.ceil(b.p.length / 2) - (b.p.length % 2 ? 0 : 0)]; const q = b.p.length === 2 ? [(b.p[0][0] + b.p[1][0]) / 2, (b.p[0][1] + b.p[1][1]) / 2] : b.p[1]; text(q[0] + 0.15, q[1], esc((b.els.find(e => e.k === 'J') || b.els[0]).n + ' = 0 (hở mạch)'), 'start', 'loff'); }
-  for (const b of circ.branches) if (b._offE) { const q = b.p.length === 2 ? [(b.p[0][0] + b.p[1][0]) / 2, (b.p[0][1] + b.p[1][1]) / 2] : [(b.p[0][0] + b.p[1][0]) / 2, (b.p[0][1] + b.p[1][1]) / 2]; const allx = circ.branches.flatMap(x => x.p.map(pp => pp[0])); const midx = (Math.min(...allx) + Math.max(...allx)) / 2; const rt = q[0] > midx; text(q[0] + (rt ? -0.12 : 0.12), q[1], esc(b._offE.join(', ') + ' = 0 (nối tắt)'), rt ? 'end' : 'start', 'loff'); }
+  for (const b of (circ._offBr || [])) { const bb2 = { ...b, els: [] }; drawBranch(bb2, 'off'); const m = b.p[Math.floor(b.p.length / 2) - (b.p.length % 2 ? 0 : 1)], m2 = b.p[Math.ceil(b.p.length / 2) - (b.p.length % 2 ? 0 : 0)]; const q = b.p.length === 2 ? [(b.p[0][0] + b.p[1][0]) / 2, (b.p[0][1] + b.p[1][1]) / 2] : b.p[1]; const o = b.offLbl || [q[0] + 0.15, q[1], 'start']; text(o[0], o[1], esc((b.els.find(e => e.k === 'J') || b.els[0]).n + ' = 0 (hở mạch)'), o[2], 'loff'); }
+  for (const b of circ.branches) if (b._offE) { const q = b.p.length === 2 ? [(b.p[0][0] + b.p[1][0]) / 2, (b.p[0][1] + b.p[1][1]) / 2] : [(b.p[0][0] + b.p[1][0]) / 2, (b.p[0][1] + b.p[1][1]) / 2]; const allx = circ.branches.flatMap(x => x.p.map(pp => pp[0])); const midx = (Math.min(...allx) + Math.max(...allx)) / 2; const rt = q[0] > midx; const o = b.offLbl || [q[0] + (rt ? -0.12 : 0.12), q[1], rt ? 'end' : 'start']; text(o[0], o[1], esc(b._offE.join(', ') + ' = 0 (nối tắt)'), o[2], 'loff'); }
   for (const b of (circ._openBr || [])) { const q = b.p.length === 2 ? [(b.p[0][0] + b.p[1][0]) / 2, (b.p[0][1] + b.p[1][1]) / 2] : b.p[1]; text(q[0], q[1] - 0.12, 'hở mạch (bỏ ' + esc((b.els[0] || {}).n || '') + ')', 'middle', 'loff'); }
   // node dots & labels
   for (const n in circ.nodes) {
@@ -1667,15 +1667,15 @@ P.push({
 const topo24 = (o) => {
   const ac = !!o.ac, Z = (n) => ac ? { k: 'Z', n: 'Z' + n } : { k: 'R', n: 'R' + n };
   const br = [];
-  const b1 = { id: '1', n: ['b', 'a'], p: [[0, 1.2], [0, 4]], els: [Z(1), o.E1dep ? { k: 'Ed', n: 'E1', g: o.E1dep, ctrl: { k: 'I', br: '5' }, dir: 1 } : { k: 'E', n: 'E1', dir: 1 }], ia: { seg: 0, t: 0.1 } };
+  const b1 = { id: '1', n: ['b', 'a'], p: [[0, 1.2], [0, 4]], els: [Z(1), o.E1dep ? { k: 'Ed', n: 'E1', g: o.E1dep, ctrl: { k: 'I', br: '5' }, dir: 1 } : { k: 'E', n: 'E1', dir: 1 }], ia: { seg: 0, t: 0.1 }, offLbl: [-0.15, 3.2, 'end'] };
   b1.els[0].t = 0.3; b1.els[0].lbl = 'l'; b1.els[1].t = 0.72; b1.els[1].lbl = 'l';
   br.push(b1);
   if (o.b2 !== 'none') br.push({ id: '2', n: ['b', 'a'], p: [[1.4, 1.2], [1.4, 4]], els: [o.b2 || Z(2)], ia: { seg: 0, t: 0.12 } });
   br.push({ id: '3', n: ['b', 'c'], p: [[1.4, 1.2], [4.4, 1.2]], els: [Object.assign(Z(3), { t: 0.6 })], ia: { seg: 0, t: 0.15 } });
-  br.push({ id: '7', n: ['b', 'c'], p: [[0, 1.2], [0, 0], [4.4, 0], [4.4, 1.2]], els: [o.J7dep ? { k: 'Jd', n: 'J7', g: o.J7dep, ctrl: { k: 'I', br: '5' }, seg: 1 } : { k: 'J', n: 'J7', seg: 1 }] });
-  br.push({ id: '4', n: ['a', 'c'], p: [[1.4, 4], [4.4, 1.2]], els: [{ k: 'J', n: 'J4', t: 0.32, lbl: 'l' }, Object.assign(Z(4), { t: 0.72, lbl: 'l' })] });
+  br.push({ id: '7', n: ['b', 'c'], p: [[0, 1.2], [0, 0], [4.4, 0], [4.4, 1.2]], offLbl: [2.2, -0.15, 'middle'], els: [o.J7dep ? { k: 'Jd', n: 'J7', g: o.J7dep, ctrl: { k: 'I', br: '5' }, seg: 1 } : { k: 'J', n: 'J7', seg: 1 }] });
+  br.push({ id: '4', n: ['a', 'c'], p: [[1.4, 4], [4.4, 1.2]], offLbl: [1.95, 3.72, 'start'], els: [{ k: 'J', n: 'J4', t: 0.32, lbl: 'l' }, Object.assign(Z(4), { t: 0.72, lbl: 'l' })] });
   br.push({ id: '5', n: ['a', 'd'], p: [[1.4, 4], [4.4, 4]], els: [Object.assign(Z(5), { t: 0.6, lbl: 'd' })], ia: { seg: 0, t: 0.18 } });
-  br.push({ id: '6', n: ['d', 'c'], p: [[4.4, 4], [4.4, 1.2]], els: [{ k: 'E', n: 'E6', dir: 1, lbl: 'l' }], ia: { seg: 0, t: 0.15 } });
+  br.push({ id: '6', n: ['d', 'c'], p: [[4.4, 4], [4.4, 1.2]], offLbl: [4.28, 3.3, 'end'], els: [{ k: 'E', n: 'E6', dir: 1, lbl: 'l' }], ia: { seg: 0, t: 0.15 } });
   br.push({ id: '8', n: ['c', 'd'], p: [[4.4, 1.2], [5.8, 1.2], [5.8, 4], [4.4, 4]], els: [Object.assign(Z(8), { seg: 1 })], ia: { seg: 1, t: 0.15 } });
   const has2 = o.b2 !== 'none' && !(o.b2 && o.b2.k === 'C');
   const loops = has2 ? [{ id: 'a', br: [['1', 1], ['2', -1]], c: [0.7, 2.6] }, { id: 'b', br: [['3', 1], ['8', 1], ['5', -1], ['2', -1]], c: [3.4, 2.2] }, { id: 'c', br: [['6', 1], ['8', 1]], c: [5.1, 2.6] }]
